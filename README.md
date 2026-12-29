@@ -5,9 +5,9 @@ them against the official examples plus any cases you add.
 
 ```sh
 ./lc new two-sum          # or a URL, or a number: ./lc new 1
-# ...edit problems/0001-two-sum/solution.{py,rb,rs}...
-./lc test 1               # all languages; or: ./lc test 1 rs
-./lc copy 1 rs            # copy the solution to the clipboard, paste into LeetCode
+# ...edit problems/0001-two-sum/solution.rb...
+./lc test 1
+./lc copy 1 rb            # copy the solution to the clipboard, paste into LeetCode
 ```
 
 ## Commands
@@ -22,7 +22,9 @@ them against the official examples plus any cases you add.
 | `lc list` | List local problems |
 
 `<problem>` is a number (`1`), a slug (`two-sum`) or a folder. Languages are
-`py`, `rb`, `rs`. Set `LC_LANGS=py,rs` to change which files `lc new` creates.
+`py`, `rb`, `rs`. `lc new` creates only Ruby by default; name others
+(`lc new two-sum py rs`), set `LC_LANGS=rb,py`, or uncomment them in
+`DEFAULT_LANGS` at the top of `lc`.
 Tip: add this folder to your `PATH`, or run `alias lc="$PWD/lc"`.
 
 ## A problem folder
@@ -31,11 +33,11 @@ Tip: add this folder to your `PATH`, or run `alias lc="$PWD/lc"`.
 problems/0001-two-sum/
   README.md      the description, as Markdown
   cases.json     test cases: the examples, plus any you add
-  solution.py    LeetCode's starter code, ready to run
-  solution.rb
-  solution.rs
-  tests.rs       generated glue for Rust (no need to touch it)
+  solution.rb    LeetCode's starter code, ready to run
 ```
+
+If you ask for them, there's also `solution.py`, and `solution.rs` with
+`tests.rs` (generated glue for Rust, no need to touch it).
 
 Each solution file starts with a short local-setup block (it imports the
 `ListNode`/`TreeNode` helpers). `lc copy` leaves that block out, though the

@@ -27,6 +27,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PROBLEMS = ROOT / "problems"
 ALL_LANGS = ["py", "rb", "rs"]
+# Starter files `lc new` and `lc daily` create. Uncomment a line to bring that language back.
+DEFAULT_LANGS = [
+    "rb",
+    # "py",
+    # "rs",
+]
 LANG_ALIASES = {"py": "py", "python": "py", "python3": "py",
                 "rb": "rb", "ruby": "rb", "rs": "rs", "rust": "rs"}
 SNIPPET_SLUG = {"py": "python3", "rb": "ruby", "rs": "rust"}
@@ -407,7 +413,7 @@ def parse_langs(values, default):
 
 def default_langs():
     env = os.environ.get("LC_LANGS")
-    return parse_langs([env], ALL_LANGS) if env else ALL_LANGS
+    return parse_langs([env], ALL_LANGS) if env else DEFAULT_LANGS
 
 
 def cmd_new(args):
@@ -563,7 +569,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("new", help="fetch a problem")
     p.add_argument("problem", help="slug, URL or problem number")
-    p.add_argument("langs", nargs="*", help="languages (default: py rb rs, or $LC_LANGS)")
+    p.add_argument("langs", nargs="*", help="languages (default: rb, or $LC_LANGS)")
     p.add_argument("-f", "--force", action="store_true", help="overwrite an existing folder")
     p.set_defaults(func=cmd_new)
     p = sub.add_parser("daily", help="fetch today's daily challenge")
