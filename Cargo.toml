@@ -1,0 +1,12 @@
+[package]
+name = "leetcode-terminal"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde_json = "1"
+
+[lints.rust]
+# build.rs sets one `lc_<problem>` cfg per problem, so the names can't be declared up front.
+unexpected_cfgs = "allow"

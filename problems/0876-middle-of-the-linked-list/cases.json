@@ -1,0 +1,11 @@
+{
+  "title": "876. Middle of the Linked List",
+  "slug": "middle-of-the-linked-list",
+  "difficulty": "Easy",
+  "unordered": false,
+  "meta": {"name": "middleNode", "params": [{"name": "head", "type": "ListNode"}], "return": {"type": "ListNode"}},
+  "cases": [
+    {"input": [[1, 2, 3, 4, 5]], "expected": [3, 4, 5]},
+    {"input": [[1, 2, 3, 4, 5, 6]], "expected": [4, 5, 6]}
+  ]
+}
