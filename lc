@@ -290,6 +290,8 @@ def rust_fill_todo(code):
 
 def rust_source(snippet, design):
     code = rust_fill_todo(re.sub(r"[ \t]+\n", "\n", snippet).strip())
+    # Design starters end with a /** usage note */; rustc rejects a doc comment with nothing after it.
+    code = re.sub(r"/\*\*(?=(?:[^*]|\*(?!/))*\*/\Z)", "/*", code)
     solution_struct = "" if design else "pub struct Solution;\n"
     return (f"// {SETUP_MARK}\n"
             "#[allow(unused_imports)]\nuse crate::util::*;\n"
