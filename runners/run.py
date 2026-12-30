@@ -16,14 +16,19 @@ GREEN, RED, DIM, YELLOW, RESET = (("\033[32m", "\033[31m", "\033[2m", "\033[33m"
 EPS = 1e-5
 
 
+def element_type(t):
+    """The T in "T[]" or "list<T>"; None if t isn't a list type."""
+    m = re.fullmatch(r"(.+)\[\]|list<(.+)>", t or "")
+    return (m.group(1) or m.group(2)) if m else None
+
+
 def from_json(v, t):
     if t == "ListNode":
         return ListNode.from_list(v)
     if t == "TreeNode":
         return TreeNode.from_list(v)
-    m = re.fullmatch(r"(.+)\[\]|list<(.+)>", t or "")
-    if m and isinstance(v, list):
-        inner = m.group(1) or m.group(2)
+    inner = element_type(t)
+    if inner and isinstance(v, list):
         return [from_json(x, inner) for x in v]
     return v
 
@@ -34,7 +39,8 @@ def to_json(x, t=None):
     if isinstance(x, (ListNode, TreeNode)):
         return x.to_list()
     if isinstance(x, (list, tuple)):
-        return [to_json(y) for y in x]
+        inner = element_type(t)
+        return [to_json(y, inner) for y in x]
     return x
 
 

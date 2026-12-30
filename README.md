@@ -81,6 +81,18 @@ Other settings in `cases.json`:
   half-finished solution elsewhere won't break the build. Unfinished
   functions start out as `todo!()`. Helpers live in `src/util.rs`.
 
+## Testing `lc` itself
+
+```sh
+python3 -m unittest discover tests
+```
+
+Standard library only. `tests/test_lc.py` checks parsing and code generation
+against saved API responses in `tests/responses/`. `tests/test_runners.py` runs
+the same small problems through the Python, Ruby and Rust runners and expects
+the same verdicts; it skips Ruby or Rust if they aren't installed. It works in
+`target/test-sandbox`, so your `problems/` aren't touched.
+
 ## Limitations
 
 - Problems with types other than numbers, strings, booleans, arrays, `ListNode`

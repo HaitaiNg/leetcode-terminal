@@ -6,21 +6,27 @@ TTY = $stdout.tty?
 GREEN, RED, DIM, YELLOW, RESET = TTY ? ["\e[32m", "\e[31m", "\e[2m", "\e[33m", "\e[0m"] : [""] * 5
 EPS = 1e-5
 
+# The T in "T[]" or "list<T>"; nil if t isn't a list type.
+def lc_element_type(t)
+  m = /\A(?:(.+)\[\]|list<(.+)>)\z/.match(t.to_s)
+  m && (m[1] || m[2])
+end
+
 def lc_from_json(v, t)
   return ListNode.from_list(v) if t == "ListNode"
   return TreeNode.from_list(v) if t == "TreeNode"
-  m = /\A(?:(.+)\[\]|list<(.+)>)\z/.match(t.to_s)
-  if m && v.is_a?(Array)
-    inner = m[1] || m[2]
-    return v.map { |x| lc_from_json(x, inner) }
-  end
+  inner = lc_element_type(t)
+  return v.map { |x| lc_from_json(x, inner) } if inner && v.is_a?(Array)
   v
 end
 
 def lc_to_json(x, t = nil)
   return [] if x.nil? && %w[ListNode TreeNode].include?(t)
   return x.to_list if x.is_a?(ListNode) || x.is_a?(TreeNode)
-  return x.map { |y| lc_to_json(y) } if x.is_a?(Array)
+  if x.is_a?(Array)
+    inner = lc_element_type(t)
+    return x.map { |y| lc_to_json(y, inner) }
+  end
   x
 end
 
